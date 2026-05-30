@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../models/post.dart';
-import '../services/mock_service.dart';
+import '../services/firebase_service.dart';
 
 class SearchViewModel extends ChangeNotifier {
   List<Post> _explorePosts = [];
@@ -13,11 +13,13 @@ class SearchViewModel extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    await Future.delayed(const Duration(milliseconds: 500));
-    // Simulate more posts for explore
-    _explorePosts = MockService.getMockPosts();
-    _explorePosts.addAll(MockService.getMockPosts());
-    _explorePosts.shuffle();
+    try {
+      _explorePosts = await FirebaseService.getExplorePosts();
+      print('[Search] Fetched ${_explorePosts.length} explore posts');
+    } catch (e, stackTrace) {
+      print('[Search] ERROR: Failed to fetch explore posts: $e');
+      print('[Search] StackTrace: $stackTrace');
+    }
 
     _isLoading = false;
     notifyListeners();

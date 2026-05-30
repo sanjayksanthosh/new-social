@@ -1,14 +1,15 @@
 import 'package:flutter/foundation.dart';
 import '../models/post.dart';
 import '../models/user.dart';
+import '../services/firebase_service.dart';
 import '../services/mock_service.dart';
 
 class ProfileViewModel extends ChangeNotifier {
-  User? _user;
+  UserModel? _user;
   List<Post> _userPosts = [];
   bool _isLoading = false;
 
-  User? get user => _user;
+  UserModel? get user => _user;
   List<Post> get userPosts => _userPosts;
   bool get isLoading => _isLoading;
 
@@ -16,12 +17,31 @@ class ProfileViewModel extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    await Future.delayed(const Duration(milliseconds: 800));
-    _user = MockService.currentUser;
-    // For simplicity, we just filter mock posts or use a subset
-    _userPosts = MockService.getMockPosts(); 
+    try {
+      _user = await FirebaseService.getCurrentUser();
+      if (_user == null) {
+        _user = MockService.currentUser;
+      }
+      print('[Profile] Fetched user: ${_user?.username ?? "null"}');
+      final userId = _user?.id;
+      if (userId != null) {
+        _userPosts = await FirebaseService.getUserPosts(userId);
+        if (_userPosts.isEmpty) {
+          _userPosts = MockService.getMockPosts();
+        }
+        print('[Profile] Fetched ${_userPosts.length} user posts');
+      }
+    } catch (e, stackTrace) {
+      print('[Profile] ERROR: Failed to fetch profile: $e');
+      _user = MockService.currentUser;
+      _userPosts = MockService.getMockPosts();
+    }
 
     _isLoading = false;
     notifyListeners();
+  }
+
+  Future<void> signOut() async {
+    await FirebaseService.signOut();
   }
 }

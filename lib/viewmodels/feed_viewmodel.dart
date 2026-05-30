@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../models/post.dart';
-import '../services/mock_service.dart';
+import '../services/firebase_service.dart';
 
 class FeedViewModel extends ChangeNotifier {
   List<Post> _posts = [];
@@ -13,24 +13,39 @@ class FeedViewModel extends ChangeNotifier {
     _isLoading = true;
     notifyListeners();
 
-    // Simulate network delay
-    await Future.delayed(const Duration(seconds: 1));
-    _posts = MockService.getMockPosts();
+    try {
+      _posts = await FirebaseService.getFeedPosts();
+      print('[Feed] Fetched ${_posts.length} posts');
+    } catch (e, stackTrace) {
+      print('[Feed] ERROR: Failed to fetch posts: $e');
+      print('[Feed] StackTrace: $stackTrace');
+    }
 
     _isLoading = false;
     notifyListeners();
   }
 
-  void toggleLike(String postId) {
+  Future<void> toggleLike(String postId) async {
     final index = _posts.indexWhere((p) => p.id == postId);
-    if (index != -1) {
-      final post = _posts[index];
-      if (post.isLiked) {
-        post.likesCount--;
-      } else {
-        post.likesCount++;
-      }
-      post.isLiked = !post.isLiked;
+    if (index == -1) return;
+
+    final post = _posts[index];
+    final wasLiked = post.isLiked;
+
+    // Optimistic update
+    post.isLiked = !post.isLiked;
+    post.likesCount += post.isLiked ? 1 : -1;
+    notifyListeners();
+
+    try {
+      await FirebaseService.toggleLike(postId, wasLiked);
+      print('[Feed] Like toggled: postId=$postId, isLiked=${!wasLiked}');
+    } catch (e, stackTrace) {
+      print('[Feed] ERROR: Failed to toggle like: $e');
+      print('[Feed] StackTrace: $stackTrace');
+      // Revert on error
+      post.isLiked = wasLiked;
+      post.likesCount += wasLiked ? 1 : -1;
       notifyListeners();
     }
   }

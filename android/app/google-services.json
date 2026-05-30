@@ -1,0 +1,34 @@
+{
+  "project_info": {
+    "project_number": "159219441707",
+    "project_id": "hidden-b297f",
+    "storage_bucket": "hidden-b297f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:159219441707:android:965d81d34669d712380a6e",
+        "android_client_info": {
+          "package_name": "com.example.social_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "159219441707-eg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1I6zZmye7Op_ogLcAA7oxiqZTFzVqi5Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

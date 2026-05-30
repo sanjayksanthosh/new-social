@@ -3,7 +3,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'feed_screen.dart';
 import 'search_screen.dart';
 import 'add_post_screen.dart';
-import 'reels_screen.dart';
+import 'fame_screen.dart';
 import 'profile_screen.dart';
 
 class MainLayout extends StatefulWidget {
@@ -20,7 +20,7 @@ class _MainLayoutState extends State<MainLayout> {
     FeedScreen(),
     SearchScreen(),
     AddPostScreen(),
-    ReelsScreen(),
+    FameScreen(),
     ProfileScreen(),
   ];
 
@@ -60,7 +60,7 @@ class _MainLayoutState extends State<MainLayout> {
               BottomNavigationBarItem(icon: Icon(LucideIcons.home), label: 'Home'),
               BottomNavigationBarItem(icon: Icon(LucideIcons.search), label: 'Search'),
               BottomNavigationBarItem(icon: Icon(LucideIcons.plusCircle, size: 30), label: 'Add'),
-              BottomNavigationBarItem(icon: Icon(LucideIcons.play), label: 'Reels'),
+              BottomNavigationBarItem(icon: Icon(LucideIcons.trophy), label: 'Fame'),
               BottomNavigationBarItem(icon: Icon(LucideIcons.user), label: 'Profile'),
             ],
           ),

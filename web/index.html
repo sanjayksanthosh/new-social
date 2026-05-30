@@ -31,6 +31,23 @@
 
   <title>social_app</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.7.1/firebase-storage-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyA1I6zZmye7Op_ogLcAA7oxiqZTFzVqi5Y",
+      authDomain: "hidden-b297f.firebaseapp.com",
+      projectId: "hidden-b297f",
+      storageBucket: "hidden-b297f.firebasestorage.app",
+      messagingSenderId: "159219441707",
+      appId: "1:159219441707:web:965d81d34669d712380a6e"
+    };
+    firebase.initializeApp(firebaseConfig);
+  </script>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
